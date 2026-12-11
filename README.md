@@ -1,7 +1,6 @@
 # norma
 
-The name is Latin: a *norma* was a carpenter's square, and from it the word came to mean a
-standard. The tool used to be called design-lint.
+English | [日本語](README.ja.md)
 
 A linter for UI design. It reads a project's source and reports design rules that are broken,
 the way a code linter reports code rules.
