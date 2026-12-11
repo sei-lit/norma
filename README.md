@@ -177,9 +177,9 @@ text line), and its severity says how strongly the rule binds in this project:
 
 | Severity | Strength | Meaning |
 | --- | --- | --- |
-| `error` | must (必ず守る) | Fails the run (exit 1). |
-| `warning` | should (原則守る) | Reported, does not fail the run. An exception is fine when there is a reason; write it as a [suppression](#suppressing-one-finding) so the reason stays next to the code. |
-| `off` | — | Not checked. A choice the project leaves free (選んでよい) is not a rule, so norma has nothing to report for it. |
+| `error` | must | Fails the run (exit 1). |
+| `warning` | should | Reported, does not fail the run. An exception is fine when there is a reason; write it as a [suppression](#suppressing-one-finding) so the reason stays next to the code. |
+| `off` | — | Not checked. A choice the project leaves free is not a rule, so norma has nothing to report for it. |
 
 The project picks the strength per rule in `rules`. norma never decides it from the code.
 
