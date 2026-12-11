@@ -1,0 +1,162 @@
+{
+  "configFile" : "norma.json",
+  "notEvaluated" : [
+
+  ],
+  "passed" : false,
+  "problems" : [
+    {
+      "column" : 13,
+      "file" : "App/Views/Suppressed.swift",
+      "kind" : "invalid-suppression",
+      "line" : 8,
+      "message" : "Add a reason after \" -- \", e.g. \"norma-disable-next-line radius-scale -- matches the system tab bar\".",
+      "severity" : "error"
+    },
+    {
+      "column" : 13,
+      "file" : "App/Views/Suppressed.swift",
+      "kind" : "unused-suppression",
+      "line" : 10,
+      "message" : "This suppression of spacing-scale matches nothing on line 11. Remove it.",
+      "severity" : "warning"
+    }
+  ],
+  "schemaVersion" : 1,
+  "summary" : {
+    "byRule" : {
+      "min-font-size" : 1,
+      "no-hardcoded-color" : 1,
+      "no-hardcoded-font" : 2,
+      "radius-scale" : 2,
+      "spacing-scale" : 1
+    },
+    "errors" : 5,
+    "filesChecked" : 3,
+    "problems" : 2,
+    "suppressed" : 2,
+    "warnings" : 2
+  },
+  "suppressed" : [
+    {
+      "reason" : "brand red from the logo guidelines",
+      "violation" : {
+        "allowed" : "colors from Theme.Colors, or the system colors white",
+        "column" : 37,
+        "file" : "App/Views/Suppressed.swift",
+        "fix" : "Use a color from Theme.Colors; if none fits, add a token for this color in the token file.",
+        "found" : "Color(red: 0.86, green: 0.1, blue: 0.2)",
+        "layer" : "project",
+        "line" : 6,
+        "message" : "Hard-coded color",
+        "rule" : "no-hardcoded-color",
+        "severity" : "error"
+      }
+    },
+    {
+      "reason" : "optical alignment with the icon",
+      "violation" : {
+        "allowed" : "spacing tokens: Theme.Space.s (4), Theme.Space.m (8), Theme.Space.l (16); a number equal to one of them is also fine; always fine: 0",
+        "column" : 22,
+        "file" : "App/Views/Suppressed.swift",
+        "fix" : "Use the nearest step: Theme.Space.s (4); if a new step is needed, add it to the token file and the config.",
+        "found" : "3",
+        "layer" : "project",
+        "line" : 7,
+        "message" : "Spacing not on the scale",
+        "rule" : "spacing-scale",
+        "severity" : "error"
+      }
+    }
+  ],
+  "tool" : {
+    "name" : "norma",
+    "version" : "0.2.0"
+  },
+  "violations" : [
+    {
+      "allowed" : "11 pt or larger",
+      "column" : 45,
+      "file" : "App/Theme/Theme.swift",
+      "fix" : "Use a text style, or a size of at least 11 pt.",
+      "found" : "9",
+      "layer" : "universal",
+      "line" : 17,
+      "message" : "Font smaller than 11 pt",
+      "rule" : "min-font-size",
+      "severity" : "error"
+    },
+    {
+      "allowed" : "type styles from Theme.Fonts, or the text styles body",
+      "column" : 31,
+      "file" : "App/Views/CardView.swift",
+      "fix" : "Use a type style from Theme.Fonts, or add \"footnote\" to tokens.font.textStyles if the project accepts it.",
+      "found" : ".footnote",
+      "layer" : "project",
+      "line" : 8,
+      "message" : "Text style used directly",
+      "rule" : "no-hardcoded-font",
+      "severity" : "error"
+    },
+    {
+      "allowed" : "type styles from Theme.Fonts, or the text styles body",
+      "column" : 32,
+      "file" : "App/Views/CardView.swift",
+      "fix" : "Use a type style from Theme.Fonts. A fixed size does not follow Dynamic Type.",
+      "found" : ".system(size: 13)",
+      "layer" : "project",
+      "line" : 10,
+      "message" : "Fixed-size font",
+      "rule" : "no-hardcoded-font",
+      "severity" : "error"
+    },
+    {
+      "allowed" : "colors from Theme.Colors, or the system colors white",
+      "column" : 34,
+      "file" : "App/Views/CardView.swift",
+      "fix" : "Use a color from Theme.Colors, or add \"red\" to tokens.color.systemColors if the project accepts it.",
+      "found" : ".red",
+      "layer" : "project",
+      "line" : 11,
+      "message" : "System color not allowed by the project",
+      "rule" : "no-hardcoded-color",
+      "severity" : "error"
+    },
+    {
+      "allowed" : "spacing tokens: Theme.Space.s (4), Theme.Space.m (8), Theme.Space.l (16); a number equal to one of them is also fine; always fine: 0",
+      "column" : 18,
+      "file" : "App/Views/CardView.swift",
+      "fix" : "Use the nearest step: Theme.Space.m (8) or Theme.Space.l (16); if a new step is needed, add it to the token file and the config.",
+      "found" : "12",
+      "layer" : "project",
+      "line" : 13,
+      "message" : "Spacing not on the scale",
+      "rule" : "spacing-scale",
+      "severity" : "error"
+    },
+    {
+      "allowed" : "corner radius tokens: Theme.Radius.card (12); always fine: 0",
+      "column" : 69,
+      "file" : "App/Views/CardView.swift",
+      "fix" : "Use the nearest step: Theme.Radius.card (12); if a new step is needed, add it to the token file and the config.",
+      "found" : "10",
+      "layer" : "project",
+      "line" : 14,
+      "message" : "Corner radius not on the scale",
+      "rule" : "radius-scale",
+      "severity" : "warning"
+    },
+    {
+      "allowed" : "corner radius tokens: Theme.Radius.card (12); always fine: 0",
+      "column" : 44,
+      "file" : "App/Views/Suppressed.swift",
+      "fix" : "Use Theme.Radius.card (12).",
+      "found" : "12",
+      "layer" : "project",
+      "line" : 9,
+      "message" : "Number used instead of a corner radius token",
+      "rule" : "radius-scale",
+      "severity" : "warning"
+    }
+  ]
+}

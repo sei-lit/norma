@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sei-lit/norma/docs/report.schema.json",
+  "title": "norma report",
+  "description": "Output of `norma --format json`. Version 1. Fields are only added within a version; removing or changing one raises schemaVersion.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "tool", "configFile", "passed", "summary", "violations", "suppressed", "problems", "notEvaluated"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "const": "norma" },
+        "version": { "type": "string" }
+      }
+    },
+    "configFile": {
+      "description": "Config file used, relative to the project root (absolute when outside it). null when none was found and only universal rules ran.",
+      "type": ["string", "null"]
+    },
+    "passed": {
+      "description": "false when there is an error-severity violation or problem. Matches exit status 0 (true) / 1 (false).",
+      "type": "boolean"
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["filesChecked", "errors", "warnings", "suppressed", "problems", "byRule"],
+      "properties": {
+        "filesChecked": { "type": "integer", "minimum": 0 },
+        "errors": { "description": "Violations at error severity.", "type": "integer", "minimum": 0 },
+        "warnings": { "description": "Violations at warning severity.", "type": "integer", "minimum": 0 },
+        "suppressed": { "type": "integer", "minimum": 0 },
+        "problems": { "type": "integer", "minimum": 0 },
+        "byRule": {
+          "description": "Violation count per rule id. Rules with no violations are left out.",
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/ruleId" },
+          "additionalProperties": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "violations": {
+      "description": "Sorted by file, line, column, rule.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/violation" }
+    },
+    "suppressed": {
+      "description": "Violations switched off by an inline suppression, with its reason.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["violation", "reason"],
+        "properties": {
+          "violation": { "$ref": "#/$defs/violation" },
+          "reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "problems": {
+      "description": "Problems with how norma is used in a file, not design violations.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "severity", "file", "line", "column", "message"],
+        "properties": {
+          "kind": { "enum": ["invalid-suppression", "unused-suppression", "parse-error"] },
+          "severity": { "$ref": "#/$defs/severity" },
+          "file": { "type": "string" },
+          "line": { "type": "integer", "minimum": 1 },
+          "column": { "type": "integer", "minimum": 1 },
+          "message": { "type": "string" }
+        }
+      }
+    },
+    "notEvaluated": {
+      "description": "Rules that did not run, and why. Added in 0.2.0. A rule listed here checked nothing, so its absence from violations says nothing about the code. passed and the exit status do not change.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rule", "layer", "reason", "message"],
+        "properties": {
+          "rule": { "$ref": "#/$defs/ruleId" },
+          "layer": { "enum": ["universal", "project"] },
+          "reason": {
+            "description": "no-source-files: no source file under include. no-config: a project rule with no config file. no-tokens: a project rule whose tokens section is missing. turned-off: the config sets the rule to off.",
+            "enum": ["no-source-files", "no-config", "no-tokens", "turned-off"]
+          },
+          "message": { "description": "For people; may be reworded.", "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "ruleId": { "enum": ["no-hardcoded-color", "spacing-scale", "radius-scale", "no-hardcoded-font", "min-font-size"] },
+    "severity": { "enum": ["warning", "error"] },
+    "violation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rule", "layer", "severity", "file", "line", "column", "message", "found", "allowed", "fix"],
+      "properties": {
+        "rule": { "$ref": "#/$defs/ruleId" },
+        "layer": { "enum": ["universal", "project"] },
+        "severity": { "$ref": "#/$defs/severity" },
+        "file": { "description": "Relative to the project root, / separators.", "type": "string" },
+        "line": { "type": "integer", "minimum": 1 },
+        "column": { "description": "1-based, in UTF-8 bytes (as swiftc reports).", "type": "integer", "minimum": 1 },
+        "message": { "description": "Short statement of the problem.", "type": "string" },
+        "found": { "description": "The offending source text.", "type": "string" },
+        "allowed": { "description": "What the project allows instead.", "type": "string" },
+        "fix": { "description": "One-line fix hint.", "type": "string" }
+      }
+    }
+  }
+}

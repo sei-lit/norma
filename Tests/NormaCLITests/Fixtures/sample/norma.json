@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "include": ["App"],
+  "exclude": ["App/Generated"],
+  "tokenFiles": ["App/Theme/Theme.swift"],
+  "tokens": {
+    "color": { "tokenGroup": "Theme.Colors", "systemColors": ["white"] },
+    "spacing": {
+      "tokens": { "Theme.Space.s": 4, "Theme.Space.m": 8, "Theme.Space.l": 16 },
+      "literals": "on-scale"
+    },
+    "radius": { "tokens": { "Theme.Radius.card": 12 }, "literals": "none" },
+    "font": { "tokenGroup": "Theme.Fonts", "textStyles": ["body"] }
+  },
+  "rules": { "radius-scale": "warning" }
+}

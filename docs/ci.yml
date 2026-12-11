@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    # Linux keeps CI cheap and proves the tool has no macOS-only dependency.
+    runs-on: ubuntu-latest
+    container: swift:6.2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: swift build
+      - name: Test
+        run: swift test
+      - name: Lint the sample project
+        run: |
+          set +e
+          swift run norma Tests/NormaCLITests/Fixtures/sample --format json > report.json
+          status=$?
+          set -e
+          test "$status" -eq 1
